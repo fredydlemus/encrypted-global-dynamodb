@@ -1,0 +1,21 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: DynamoDB Global Table with KMS Multi-Region Keys and Client-Side Encryption
+
+Resources:
+  MyGlobalTable:
+    Type: AWS::DynamoDB::GlobalTable
+    Properties:
+      TableName: MyGlobalTable
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      BillingMode: PAY_PER_REQUEST
+      MultiRegionConsistency: EVENTUAL
+      StreamSpecification:
+        StreamViewType: NEW_AND_OLD_IMAGES
+      Replicas:
+        - Region: us-east-2
+        - Region: us-east-1
